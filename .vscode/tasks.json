@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "构建汉化补丁 EXE",
+            "type": "process",
+            "command": "${env:WINDIR}\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+            "args": [
+                "/nologo",
+                "/target:winexe",
+                "/platform:x64",
+                "/optimize+",
+                "/codepage:65001",
+                "/reference:System.Windows.Forms.dll",
+                "/reference:System.Web.Extensions.dll",
+                "/resource:${workspaceFolder}\\patch.json,Sai2Patch.Data",
+                "/out:${workspaceFolder}\\SAI2-ZH-CN-Patch.exe",
+                "${workspaceFolder}\\src\\PatchApp.cs"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}
